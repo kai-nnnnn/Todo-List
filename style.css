@@ -1,0 +1,140 @@
+body{
+    background-image: url(spider.jpg);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+    background-size: cover;
+}
+
+.outter_box{
+    background-color: antiquewhite;
+    width: 400px;
+    margin: 100px auto;
+    padding: 10px;
+    border-radius: 25px;
+    transition: transform 0.5s;
+    animation: opening 2s ease-in 0.5s;
+}
+.outter_box:hover{
+    transform: translateY(10px);
+}
+
+.title{
+    font-size: 30px;
+    padding: 15px;
+    font-weight: 800;
+    text-align: center;
+}
+.title:hover{
+    animation: bounce 1s;
+}
+
+.ipt{
+    width: 70%;
+    height: 30px;
+    border: 2px solid gray;
+    border-radius: 10px;
+    box-shadow: none;
+    font-size: 99%;
+    outline: none;
+    caret-color: black;
+    text-align: center;
+    transition: transform 0.5s;
+}
+.ipt:hover{
+    width: 70%;
+    height: 30px;
+    border: 2px solid black;
+    border-radius: 10px;
+    box-shadow: none;
+    font-size: 99%;
+}
+
+.btn {
+    position: relative; /* 設置為相對定位，使得我們可以在按鈕內部使用絕對定位的元素 */
+    min-width: 100px; /* 設置按鈕的最小寬度 */
+    background: transparent; /* 按鈕背景為透明，這樣可以讓按鈕內容更加突出 */
+    border: none; /* 去掉按鈕的邊框 */
+    border-radius: 50px;
+    font-size: 22px; /* 設置字體大小 */
+    font-weight: bold; /* 使字體變為粗體 */
+    text-align: center; /* 使按鈕文字居中對齊 */
+    text-decoration: none; /* 去掉任何文字裝飾（如下劃線） */
+    padding: 10px 20px; /* 設置按鈕內部的上下和左右的間距 */
+    cursor: pointer;
+}
+.btn span {
+    color: white; /* 設定文字顏色為白色 */
+    mix-blend-mode: difference; /* 設定混合模式為“差異”，這會使文字顯得與背景顏色有對比效果，根據背景顏色變化 */
+}
+.btn:before {
+    content: ''; /* 偽元素的內容為空，這樣它只是一個視覺效果 */
+    position: absolute; /* 設置為絕對定位，便於在按鈕內部進行定位 */
+    top: 0; /* 從按鈕的上邊緣開始 */
+    left: 0; /* 從按鈕的左邊緣開始 */
+    width: 25px; /* 初始寬度設為 25px */
+    height: 100%; /* 高度為按鈕的100% */
+    border-radius: 10px; /* 圓角，使它看起來像一個圓形的背景條 */
+    background: transparent; /* 設定背景顏色為黑色 */
+    transition: all 0.3s ease-in-out; /* 設定動畫效果，持續時間為0.85秒，並使用ease-in-out的動畫曲線 */
+}
+.btn:hover:before {
+    background: black; /* 背景顏色保持為黑色 */
+    width: 100%; /* 當鼠標懸停時，偽元素的寬度擴展到100%（即充滿整個按鈕） */
+}
+
+.list{
+    list-style: none;
+}
+
+.item{
+    display: flex;
+    padding: 5px;
+    font-size: 26px;
+}
+.item label{
+    flex-grow: 1;
+}
+.item input{
+    margin-right: 20px;
+    cursor: pointer;
+    transform: translateY(9px);
+}
+.item button{
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+@keyframes bounce {
+    0%, 30%, 100%{
+        transform: translateY(0);
+    }
+    40%{
+        transform: translateY(10px);
+    }
+    60%{
+        transform: translateY(-5px);
+    }
+    80%{
+        transform: translateY(5px);
+    }
+}
+
+@keyframes opening {
+    0%, 100%{
+        transform: translateX(0) translateY(0);
+    }
+    20%{
+        transform: translateX(-500px) translateY(-500px);
+    }
+    25%, 40%{
+        transform: translateX(-500px) translateY(700px);
+    }
+    45%, 60%{
+        transform: translateX(500px) translateY(-500px);
+    }
+    65%, 80%{
+        transform: translateX(500px) translateY(700px);
+    }
+}
